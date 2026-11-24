@@ -40,6 +40,13 @@ stan = ["bridgestan >= 2.7.0", "stanio >= 0.5.1"]
 stanli = ["stanli", "stanio >= 0.5.1"]
 pymc = ["pymc >= 5.20.1", "numba >= 0.60.0"]
 pymc-jax = ["pymc >= 5.20.1", "jax >= 0.11"]
+# mlx 0.31.x segfaults in fused Metal kernels:
+# https://github.com/ml-explore/mlx/issues/3329
+pymc-mlx = [
+  "pymc >= 6.3.2",
+  "pytensor >= 3.3.2",
+  "mlx >= 0.29.0,!=0.31.*; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 # asdex detects the Hessian sparsity of jax models for the triangular flow.
 # It does not support jax 0.12 yet, see
 # https://github.com/adrhill/asdex/issues/217
@@ -57,6 +64,9 @@ dev = [
   "numba >= 0.60.0",
   "jax >= 0.11, < 0.12",
   "asdex >= 0.5.2",
+  "pymc >= 6.3.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "pytensor >= 3.3.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx >= 0.29.0,!=0.31.*; sys_platform == 'darwin' and platform_machine == 'arm64'",
   "flowjax >= 17.0.2",
   "matplotlib >= 3.8.0",
   "optimistix >= 0.1.0",
@@ -71,6 +81,9 @@ all = [
   "numba >= 0.60.0",
   "jax >= 0.11, < 0.12",
   "asdex >= 0.5.2",
+  "pymc >= 6.3.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "pytensor >= 3.3.2; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx >= 0.29.0,!=0.31.*; sys_platform == 'darwin' and platform_machine == 'arm64'",
   "flowjax >= 17.1.0",
   "equinox >= 0.11.12",
   "optimistix >= 0.1.0",
